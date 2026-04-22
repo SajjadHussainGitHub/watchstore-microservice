@@ -1,0 +1,128 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: user-users
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+        - id: user-roles
+          uri: lb://user-service
+          predicates:
+            - Path=/api/roles/**
+        - id: user-user-roles
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user-roles/**
+        - id: product-products
+          uri: lb://product-service
+          predicates:
+            - Path=/api/products/**
+        - id: product-categories
+          uri: lb://product-service
+          predicates:
+            - Path=/api/categories/**
+        - id: product-images
+          uri: lb://product-service
+          predicates:
+            - Path=/api/product-images/**
+        - id: product-attributes
+          uri: lb://product-service
+          predicates:
+            - Path=/api/product-attributes/**
+        - id: product-reviews
+          uri: lb://product-service
+          predicates:
+            - Path=/api/product-reviews/**
+        - id: product-home-spotlights
+          uri: lb://product-service
+          predicates:
+            - Path=/api/home-spotlights/**
+        - id: order-orders
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+        - id: order-items
+          uri: lb://order-service
+          predicates:
+            - Path=/api/order-items/**
+        - id: marketplace-listings
+          uri: lb://marketplace-service
+          predicates:
+            - Path=/api/marketplace-listings/**
+        - id: marketplace-listing-items
+          uri: lb://marketplace-service
+          predicates:
+            - Path=/api/marketplace-listing-items/**
+        - id: inventory-sync-runs
+          uri: lb://inventory-service
+          predicates:
+            - Path=/api/inventory-sync-runs/**
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          "[/**]":
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**,/api/roles/**,/api/user-roles/**
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/api/products/**,/api/categories/**,/api/product-images/**,/api/product-attributes/**,/api/product-reviews/**,/api/home-spotlights/**
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**,/api/order-items/**
+        - id: marketplace-service
+          uri: lb://marketplace-service
+          predicates:
+            - Path=/api/marketplace-listings/**,/api/marketplace-listing-items/**
+        - id: inventory-service
+          uri: lb://inventory-service
+          predicates:
+            - Path=/api/inventory-sync-runs/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

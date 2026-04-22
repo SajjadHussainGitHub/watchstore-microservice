@@ -1,0 +1,1 @@
+﻿package com.eshop.inventoryservice.repository; import com.eshop.inventoryservice.entity.InventorySyncRun; import org.springframework.data.jpa.repository.JpaRepository; public interface InventorySyncRunRepository extends JpaRepository<InventorySyncRun,Long> {}

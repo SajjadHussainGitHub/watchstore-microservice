@@ -1,0 +1,1 @@
+﻿package com.eshop.orderservice.service; import com.eshop.orderservice.entity.*; import java.util.*; public interface OrderDomainService { List<CustomerOrder> allOrders(); CustomerOrder saveOrder(CustomerOrder o); List<OrderItem> allItems(); OrderItem saveItem(OrderItem i);}

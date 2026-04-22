@@ -1,0 +1,1 @@
+﻿package com.eshop.marketplaceservice.service; import com.eshop.marketplaceservice.entity.*; import java.util.*; public interface MarketplaceService { List<MarketplaceListing> allListings(); MarketplaceListing saveListing(MarketplaceListing e); List<MarketplaceListingItem> allItems(); MarketplaceListingItem saveItem(MarketplaceListingItem e);}

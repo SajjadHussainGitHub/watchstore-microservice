@@ -1,0 +1,1 @@
+﻿package com.eshop.marketplaceservice.repository; import com.eshop.marketplaceservice.entity.*; import org.springframework.data.jpa.repository.JpaRepository; public interface MarketplaceListingItemRepository extends JpaRepository<MarketplaceListingItem,Long> {}

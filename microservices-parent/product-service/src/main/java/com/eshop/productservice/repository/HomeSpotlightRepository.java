@@ -1,0 +1,1 @@
+﻿package com.eshop.productservice.repository; import com.eshop.productservice.entity.HomeSpotlight; import org.springframework.data.jpa.repository.JpaRepository; public interface HomeSpotlightRepository extends JpaRepository<HomeSpotlight,Long> {}

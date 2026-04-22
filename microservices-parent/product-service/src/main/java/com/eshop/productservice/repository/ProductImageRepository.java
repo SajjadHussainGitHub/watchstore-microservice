@@ -1,0 +1,1 @@
+﻿package com.eshop.productservice.repository; import com.eshop.productservice.entity.ProductImage; import org.springframework.data.jpa.repository.JpaRepository; public interface ProductImageRepository extends JpaRepository<ProductImage,Long> {}

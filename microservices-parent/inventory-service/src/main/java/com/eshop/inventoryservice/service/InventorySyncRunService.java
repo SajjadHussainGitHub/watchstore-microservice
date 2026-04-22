@@ -1,0 +1,1 @@
+﻿package com.eshop.inventoryservice.service; import com.eshop.inventoryservice.entity.InventorySyncRun; import java.util.*; public interface InventorySyncRunService { List<InventorySyncRun> findAll(); InventorySyncRun save(InventorySyncRun e);}

@@ -1,0 +1,1 @@
+﻿package com.eshop.productservice.repository; import com.eshop.productservice.entity.ProductReview; import org.springframework.data.jpa.repository.JpaRepository; public interface ProductReviewRepository extends JpaRepository<ProductReview,Long> {}

@@ -1,0 +1,1 @@
+﻿package com.eshop.marketplaceservice; import org.springframework.boot.*; import org.springframework.boot.autoconfigure.*; @SpringBootApplication public class MarketplaceServiceApplication { public static void main(String[] a){SpringApplication.run(MarketplaceServiceApplication.class,a);} }
